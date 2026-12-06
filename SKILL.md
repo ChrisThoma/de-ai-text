@@ -47,6 +47,9 @@ Ordered by how well each tell survives model updates. Each one is a tell only af
 
 - **Definition by contrast**, in all its forms: "not just X but Y," "it's not X, it's Y," "the X is not simply Y," "less like X and more like Y," "rather than merely," "Y rather than X," the split form ("This doesn't mean X. It means Y."), the stranded auxiliary ("The tool died; the data didn't."), negation chains ("No fluff, no filler, no jargon."), and stacked concessions ("Not always. Not perfectly."). Also contrast pairs where the second half was invented for symmetry ("false precision rather than genuine accuracy").
 - **Staged run-ups**: "Here's the thing," "Here's why," "The catch?", "The kicker:", "The best part:", "Honestly?", "The truth is," "Let me be clear," "Plot twist:".
+- **Teaser lead-ins** that announce the next part instead of starting it: "Here is what we learned," "Here's what you should know," "Here's how it works," "Let's break it down." Start the next part instead.
+- **Setup and turn**: a positive sentence followed by its reversal for effect. "It was a good ritual. It was also, we eventually realized, a surprisingly expensive one." Say the point once ("The standup cost more than it looked.").
+- **Audience sweeps**: "Whether you're X or Y," "for beginners and experts alike." The cousin of "from X to Y."
 - **Colon reveals**: "The result: a 40% drop." A colon that builds suspense instead of introducing a list or definition.
 - **Announced significance**: "matters because," "the distinction matters," "this matters more than it sounds," "worth naming," "this is the interesting part," "here's where it gets clever," "the part most people miss," "what nobody tells you," "that's not nothing," "sit with that."
 - **One-line closers that restate**: "That's the real win." "Read that again." "Let that sink in." A one-line paragraph after a section that repeats what it just said. A warm-up line under a heading that repeats the heading.
@@ -64,9 +67,9 @@ Ordered by how well each tell survives model updates. Each one is a tell only af
 
 ### 3. Mannered and abstract prose
 
-- **Metaphor where a literal phrase exists**: "load-bearing," "does the heavy lifting," "earns its keep," "moves the needle," "a dial worth turning," "buckles under its own weight," "the north star." Keep a metaphor the writer builds on or returns to.
+- **Metaphor where a literal phrase exists**: "load-bearing," "does the heavy lifting," "earns its keep," "moves the needle," "a dial worth turning," "buckles under its own weight," "the north star," "X solves this," "watch it light up." Keep a metaphor the writer builds on or returns to.
 - **False agency and transformation verbs**: "the complaint becomes a fix," "a decision emerges," "the culture shifts," "the risk becomes real." Name who did what.
-- **Vague declaratives**: "The reasons are structural." "The stakes are high." "The implications are significant." Name the reason, the stake, the implication.
+- **Vague declaratives**: "The picture changed." "The reasons are structural." "The stakes are high." "The implications are significant." Name the reason, the stake, the implication.
 - **Invented concept labels**: "a coordination tax," "the supervision paradox," "exact-head checks." Use plain words, or define the term where it first appears if the text really needs it.
 - **Moral adjectives on things**: "an honest shape," "a faithful representation," "flagged honestly."
 - **Vague association**: "associated with," "in connection with," "connected to," "particularly associated with." Wikipedia lists this among the most common new tells as of October 2026.
@@ -100,9 +103,14 @@ One hit from these lists is weak evidence. Flag a word when two or more from the
 - **Chat leftovers**: "Certainly!", "Great question," "I hope this helps," "Let me know if," "Would you like me to," "Here's a revised version," knowledge-cutoff disclaimers ("as of my last update").
 - **Placeholders and artifacts**: "[Your Name]," "INSERT_URL," "2025-XX-XX," `contentReference[oaicite:1]`, `utm_source=chatgpt.com` / `utm_source=openai` / `utm_source=copilot.com` in links, Markdown syntax in a medium that doesn't render it.
 - **Fake-casual props**: "*checks notes*," "(yes, really)," "hot take:," "pro tip:," "fun fact:," one-word verdicts ("Wild.").
+- **Service-voice reassurance** in emails and announcements: "X is here," "We read every message," "As always, just reply," "There's nothing to upgrade," "We're working on it," "Thanks for being with us." Keep the facts (it's free, reply to reach us) and drop the reassurance.
 - **Closers that sell**: "Bookmark this," "This one is worth your time," "Don't sleep on this," and generic future closers ("may become one of the most important...").
 - **Collaborative meta-narration**: "In this section we will explore," "let us examine." Direct teaching in second person ("you set the value," "we cover this next") is correct in a tutorial or guide; keep it.
 - **History narrated in docs**: "This function was added to replace..." Docs describe the current state; history belongs in the changelog.
+
+## Clean scans are only the first gate
+
+Text from 2026 models often passes every scan below and still reads machine-made: the tells have moved into lead-ins, turns, sweeps and reassurances that grep can't separate from human writing. Before reporting a piece as already clean, list the sentences a skeptical reader would mark and decide each one in the report. For each sentence ask: does it state a fact, an instruction or a reason? A lead-in, turn, recap or reassurance that states none of these is a tell even when every scan is zero.
 
 ## Tell vs. legitimate (judge before you cut)
 
@@ -128,10 +136,10 @@ TARGET=path/to/dir-or-file      # a dir, a file, or "."
 grep -rniE "not (just|only|merely|simply)[^.]*\b(but|it'?s|it is)\b|is not simply|\bless (like|about|a) [^.]{1,40}(and|but) more (like|about)|rather than (merely|simply|just)|this (doesn'?t|does not) mean|isn'?t about [^.]{1,40}\. it'?s about|\bno [a-z]+, no [a-z]+, (and )?no\b" "$TARGET"
 
 # 2. Staged run-ups, announced significance, closers
-grep -rniE "here'?s (the thing|why|what|the kicker)|the (catch|kicker|twist|truth is|best part)\b[?:]|^honestly\?|let me be clear|plot twist|matters because|distinction matters|matters more than|worth naming|the (interesting|tricky|hard) part|most people miss|nobody (tells|talks)|that'?s not nothing|sit with (that|this)|let that sink in|read that again|that'?s the (real|whole) (win|point)" "$TARGET"
+grep -rniE "here('?s| is) (the thing|why|what|how|the kicker)|let'?s break|the (catch|kicker|twist|truth is|best part)\b[?:]|^honestly\?|let me be clear|plot twist|matters because|distinction matters|matters more than|worth naming|the (interesting|tricky|hard) part|most people miss|nobody (tells|talks)|that'?s not nothing|sit with (that|this)|let that sink in|what (we|i) learned|(^|[.!?] +)whether you'?re|(beginners|experts|newcomers|novices|pros) alike|read that again|that'?s the (real|whole) (win|point)" "$TARGET"
 
 # 3. Mannered prose and false agency
-grep -rniE "load[- ]bearing|heavy lifting|earns? (its|their) keep|move[sd]? the needle|north star|dial worth|under (its|their) own weight|\b(becomes|emerges|shifts) (a|the|real)\b|the (stakes|implications|reasons) (are|is) (high|significant|structural)|serves as|stands as|functions as|associated with|in connection with" "$TARGET"
+grep -rniE "load[- ]bearing|heavy lifting|earns? (its|their) keep|move[sd]? the needle|north star|solves this|light(s)? up|the picture changed|dial worth|under (its|their) own weight|\b(becomes|emerges|shifts) (a|the|real)\b|the (stakes|implications|reasons) (are|is) (high|significant|structural)|serves as|stands as|functions as|associated with|in connection with" "$TARGET"
 
 # 4. Inflation, hedging, tradeoff denial
 grep -rniE "testament|vital role|crucial role|setting the stage|turning point|indelible|rich (history|tradition|cultural)|without (sacrificing|losing|compromising|requiring)|could potentially|may (eventually|potentially)|not widely documented|experts (say|agree|argue)|studies (show|suggest)|every single|arguably the most|single most|in today'?s" "$TARGET"
@@ -140,7 +148,7 @@ grep -rniE "testament|vital role|crucial role|setting the stage|turning point|in
 grep -rniE "\b(delve|tapestr|boasts|bolster|garner|vibrant|pivotal|crucial|underscor|meticulous|intricac|interplay|foster|showcas|enhanc|align with|leverag|robust|seamless|landscape|realm|nestled|renowned|groundbreaking|game[- ]chang|cutting[- ]edge|quietly|genuinely|deliberate|dependable|meaningful|multifaceted|universally|ultimately|furthermore|incredibly|profound|immense|moreover|additionally)" "$TARGET"
 
 # 6. Chat leftovers, placeholders, tracking artifacts
-grep -rniE "i hope this helps|let me know if|would you like me|great question|certainly!|as of my (last|knowledge)|\[your [a-z ]+\]|insert_|20[0-9]{2}-xx-xx|oaicite|contentreference|utm_source=(chatgpt|openai|copilot)|checks notes|hot take:|pro tip:|fun fact:|bookmark this|don'?t sleep on" "$TARGET"
+grep -rniE "i hope this helps|let me know if|would you like me|^great question|great question[!.]|certainly!|we read every|as always,|just reply|thanks for (being|budgeting|using|choosing)|as of my (last|knowledge)|\[your [a-z ]+\]|insert_|20[0-9]{2}-xx-xx|oaicite|contentreference|utm_source=(chatgpt|openai|copilot)|checks notes|hot take:|pro tip:|fun fact:|bookmark this|don'?t sleep on" "$TARGET"
 
 # 7. Punctuation: em-dashes in prose (excluding arrows/box-drawing), curly quotes, emoji
 grep -rn -- "—" "$TARGET" | grep -v "→\|↔\|←" | grep -vE "─|━|│|┌|┐|└|┘|├|┤|┬|┴|┼"
