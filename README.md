@@ -4,7 +4,7 @@
 
 An agent skill for [Claude Code](https://claude.com/claude-code) that finds and removes the patterns that mark machine-generated prose, without flattening a voice that is already good.
 
-It uses Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) as its reference for what to look for: em-dash overuse, curly quotes, the AI-vocabulary cluster ("delve," "tapestry," "leverage," "robust"...), "not just X but Y" constructions, puffery, didactic disclaimers, manufactured triads, and more. The skill scans with grep recipes, judges each hit against legitimate domain usage, fixes the genuine tells without flattening the author's voice, and verifies with a re-scan.
+It draws on Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), 2026 research on newer models, and other open de-slop projects. Newer models have mostly dropped "delve" and the em-dash, so the skill leads with the habits that survive model updates: contrast framing ("less like X and more like Y"), staged run-ups ("Here's the thing"), announced significance ("this matters because"), staccato fragments, mannered metaphors ("does the heavy lifting"), and the 2026 vocabulary ("quietly," "steady," "dependable"). The older tells are still covered. The skill scans with grep recipes, judges each hit against legitimate domain usage, fixes the genuine tells without flattening the author's voice, and verifies with a re-scan.
 
 The aim is prose a knowledgeable human would plausibly have written. The skill is explicit about the two failure modes: shipping obvious tells, and over-correcting into bland mush.
 
