@@ -71,6 +71,7 @@ Ordered by how well each tell survives model updates. Each one is a tell only af
 - **False agency and transformation verbs**: "the complaint becomes a fix," "a decision emerges," "the culture shifts," "the risk becomes real." Name who did what.
 - **Vague declaratives**: "The picture changed." "The reasons are structural." "The stakes are high." "The implications are significant." Name the reason, the stake, the implication.
 - **Invented concept labels**: "a coordination tax," "the supervision paradox," "exact-head checks." Use plain words, or define the term where it first appears if the text really needs it.
+- **Borrowed insider shorthand**: the clipped word a practitioner would use, dropped into copy for a general reader to sound like one of them. Guitar copy says "the neck" for the fretboard, "the changes" for the chords and "chops" for technique; fitness copy says "reps" for practice of any kind; startup copy says "ship" for finish. Common in app listings and social posts. The signs: the plain word never appears, the piece is for beginners, or the same shorthand turns up in every competitor's copy.
 - **Moral adjectives on things**: "an honest shape," "a faithful representation," "flagged honestly."
 - **Vague association**: "associated with," "in connection with," "connected to," "particularly associated with." Wikipedia lists this among the most common new tells as of October 2026.
 - **Copula avoidance**: "serves as," "stands as," "functions as," "marks," "represents" where "is" says it.
@@ -105,7 +106,7 @@ Whole phrases a model reaches for by default. A phrase is stronger evidence than
 - **False reveals**: "it turns out," "the real question is," "the real problem is," "the uncomfortable truth," "make no mistake," "this is where it gets interesting," "what surprised me most," "what struck me," "Speed isn't the problem. Trust is.", "Not because X. Because Y."
 - **Summing up**: "the bottom line," "the key takeaway," "what's clear is," "that's the whole point," "remains to be seen," "only time will tell," "continues to evolve," "not without its challenges."
 - **Worn figures**: "at its core," "the currency of," "the architecture of trust," "a double-edged sword," "strikes a balance," "sheds light on," "paves the way," "at the forefront of," "speaks volumes," "paints a clear picture," "the data tells a story," "the numbers speak for themselves," "a growing body of," "deep dive," "dive into," "unpack."
-- **Clipped mastery slogans**: a short verb plus "the X" or "your X" standing in for a skill, often in insider shorthand: "know the neck," "own the room," "master the craft," "trust the process," "find your flow," "speak the language." It sounds like expertise and never says what the person can do.
+- **Clipped mastery slogans**: a short verb plus "the X" or "your X" standing in for a skill: "know the neck," "own the room," "master the craft," "trust the process," "find your flow," "speak the language." It sounds like expertise and never says what the person can do.
 - **Launch and social copy**: "I'm thrilled to announce," "say hello to," "meet X, your new favorite," "it just works," "worth a look," "worth your time," "don't take my word for it," "curious to hear your thoughts," "I'd love your perspective," "feel free to reach out."
 
 ### 7. Punctuation, formatting and leftovers
@@ -133,6 +134,7 @@ The most common mistake is flagging language that carries meaning. Read the sent
 - **Contrast**: the default fix is to state the positive claim. Keep a contrast only when its negative half corrects a belief the reader actually holds ("The flag is on by default, so you have to turn it off").
 - **Hedges**: keep the hedge when it is the content (medical, legal, scientific uncertainty, "usually" that's true). Cutting those changes the claim.
 - **"Actually"** marking a real correction stays. **"While"** meaning "at the same time" stays. **"Matters"** followed by a concrete consequence stays ("matters because retries can charge the customer twice").
+- **Insider terms** stay when the audience is insiders, when the writer's own sample uses them, or when the word is literal ("the neck is warped" is about the neck).
 - **Stock phrases with a literal job** stay: "in practice" set against a stated theory, "not necessarily" correcting a real inference, "it turns out" before a surprising result the writer found, "can help you" in a careful health claim.
 - **"Leverage"** as a bargaining chip or "high-leverage" meaning high-impact: legitimate. **"Empower," "Craft," "Harvest"** as names of mechanics, tools or APIs: legitimate.
 - **Real triads** that map to actual content (three roles, three pillars): keep.
@@ -191,7 +193,7 @@ grep -rniE "bottom line|key takeaway|what'?s clear is|remains to be seen|only ti
 grep -rniE "\b(know(s|ing)?|own(s|ing)?|master(s|ing)?|trust(s|ing)?|speak(s|ing)?|feel(s|ing)?|find(s|ing)?|command(s|ing)?) (the|your) (whole |entire )?(neck|craft|room|game|basics|fundamentals|groove|flow|rhythm|language|process|terrain|instrument|stage|moment|voice)\b" "$TARGET"
 ```
 
-Rhythm, stated morals, tidy endings and over-structure are for the structural read in step 4; judge them by eye, since a count won't settle them.
+Rhythm, stated morals, tidy endings and over-structure are for the structural read in step 4; judge them by eye, since a count won't settle them. Insider shorthand differs by field, so no recipe covers it: list the field's clipped terms (for guitar: neck, changes, chops, licks, pocket) and grep for those.
 
 ## Fix conventions
 
@@ -210,6 +212,7 @@ Preserve meaning, and never invent facts to make a sentence concrete. If the fix
 - **Stacked hedge** → one qualifier, or none if the claim is certain.
 - **Vocabulary word** → the plain word that means it ("use," "key," "strong," "smooth," "important"), or delete the sentence if it carried nothing.
 - **Stock phrase** → usually delete it and start at the next word ("When it comes to sleep, routine wins" → "Routine helps sleep"). If the phrase was the whole claim ("consistency matters most"), say what happens with and without the thing, or cut the sentence.
+- **Borrowed insider shorthand** → the word the reader would use or search for. "Notes all over the neck" → "Notes all over the fretboard." If the insider term is worth teaching, define it once and then use it.
 - **Clipped mastery slogan** → the ability it stands for. "Know the neck" → "Find any note on the fretboard without counting up from the open string." If the text doesn't say what the ability is, ask the author or use the plain name for the subject ("learn the notes on the fretboard").
 - **Didactic disclaimer** ("it's worth noting") → delete the lead-in, keep the fact.
 - **Manufactured triad** → keep the two that matter, or add real content for the third.
