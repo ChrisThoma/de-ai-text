@@ -1,0 +1,29 @@
+# HIT = a phrase scan should flag the line. SKIP = no phrase scan may flag it.
+HIT	Know the neck.
+HIT	Own the room and trust the process.
+HIT	When it comes to sleep, routine wins.
+HIT	Consistency matters most.
+HIT	It turns out nobody read it.
+HIT	The data tells a story.
+HIT	Speed isn't the problem. Trust is.
+HIT	This does not establish that the drug works.
+HIT	Here's the thing: it only runs on Linux.
+HIT	It's less like a database and more like a log.
+HIT	You can scale without sacrificing quality.
+HIT	Tests do the heavy lifting.
+SKIP	Learn the notes on the neck.
+SKIP	The strap goes around the neck.
+SKIP	Find the file in your folder.
+SKIP	The neck is warped, so loosen the truss rod a quarter turn.
+SKIP	We ship the order on Friday.
+SKIP	Do three sets of ten reps.
+SKIP	Printed matter goes in the blue bin.
+SKIP	The bottom drawer sticks in wet weather.
+SKIP	She was struck by a cyclist on Main Street.
+SKIP	Dive to twenty meters and wait for the group.
+SKIP	The architect moved the door to the north wall.
+SKIP	Pave the driveway before the frost.
+SKIP	The balance on the account is $40.
+SKIP	Take the second exit and keep left.
+SKIP	He turned the lights off at ten.
+SKIP	You need a real passport number to book.
