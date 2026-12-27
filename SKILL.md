@@ -24,7 +24,7 @@ The classic tells are fading. Measured from each model family's earliest model t
 - **Newer models write denser and more mannered prose**: longer sentences, fewer paragraph breaks, and metaphor where a literal phrase exists ("a dial worth turning" for "a parameter worth varying").
 - **Each model family has its own fingerprint.** Recent Claude leans on "less like X and more like Y" and "matters because." GPT leans on "the X is not simply," "distinction matters" and hedged "may provide." Gemini leans on "is not just a X, it is," "ultimately," "furthermore," "incredibly," and drops contractions.
 
-Sources, for re-fetching when the list needs refreshing: Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (updated through 2026, with word lists by era), Graphite's [AI Tells](https://graphite.io/five-percent/research/ai-tells) study (Sept 2026: per-model phrase ratios against human text), [blader/humanizer](https://github.com/blader/humanizer), [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), [theclaymethod/unslop](https://github.com/theclaymethod/unslop), and Anthropic's prompting guide on mannered prose.
+Sources, for re-fetching when the list needs refreshing: Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (updated through 2026, with word lists by era), Graphite's [AI Tells](https://graphite.io/five-percent/research/ai-tells) study (Sept 2026: per-model phrase ratios against human text) and its [Opus 5.5 update](https://graphite.io/research/ai-tells-opus-5-5-update) (Oct 2026), [blader/humanizer](https://github.com/blader/humanizer), [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), [theclaymethod/unslop](https://github.com/theclaymethod/unslop), and Anthropic's prompting guide on mannered prose.
 
 Aim for the middle between two failures: shipping tells, and editing so hard that the voice, the domain triads and the second-person teaching tone go flat. Both read as machine output.
 
@@ -94,7 +94,20 @@ One hit from these lists is weak evidence. Flag a word when two or more from the
 - **Intensifier adverbs and "real"**: "actually," "really," "honestly," "simply," "just," and "real/actual/genuine" before an abstract noun ("the real question," "genuine progress") when no fake version is in view.
 - **Transitions**: "Additionally," "Moreover," "Looking ahead," "What comes next," "Together, these," "Another dimension."
 
-### 6. Punctuation, formatting and leftovers
+### 6. Stock phrases
+
+Whole phrases a model reaches for by default. A phrase is stronger evidence than a single word, but people use most of these too: one is worth a look, and three in a short piece is a pattern. The first two groups are the ones measured in 2026 models.
+
+- **Importance, stated instead of shown**: "this matters," "why X matters," "matters most," "matters enormously," "what really matters," "just as important," "absolutely essential," "the deeper issue."
+- **Softened contrast and range**: "rather than relying on," "rather than focusing on," "not necessarily," "not only about," "is more than a X," "Instead, it is," "adds another layer," "perhaps the most," "in practice," "makes it easier to," "can help you," "is especially helpful."
+- **Evidence disclaimers**: "does not by itself establish," "should be treated as X rather than Y," "should be distinguished from," "based on available information."
+- **Throat-clearing**: "when it comes to," "at the end of the day," "that being said," "it's worth noting," "it's important to note," "it goes without saying," "in an era where," "in a world where," "imagine a world where," "in this comprehensive guide."
+- **False reveals**: "it turns out," "the real question is," "the real problem is," "the uncomfortable truth," "make no mistake," "this is where it gets interesting," "what surprised me most," "what struck me," "Speed isn't the problem. Trust is.", "Not because X. Because Y."
+- **Summing up**: "the bottom line," "the key takeaway," "what's clear is," "that's the whole point," "remains to be seen," "only time will tell," "continues to evolve," "not without its challenges."
+- **Worn figures**: "at its core," "the currency of," "the architecture of trust," "a double-edged sword," "strikes a balance," "sheds light on," "paves the way," "at the forefront of," "speaks volumes," "paints a clear picture," "the data tells a story," "the numbers speak for themselves," "a growing body of," "deep dive," "dive into," "unpack."
+- **Launch and social copy**: "I'm thrilled to announce," "say hello to," "meet X, your new favorite," "it just works," "worth a look," "worth your time," "don't take my word for it," "curious to hear your thoughts," "I'd love your perspective," "feel free to reach out."
+
+### 7. Punctuation, formatting and leftovers
 
 - **Em-dashes (—)** for asides or emphasis. Rarer in GPT and Gemini output since 2026, still common in Claude output. Keep en-dashes in ranges, arrows (`→ ↔ ←`) and box-drawing.
 - **Curly quotes** (`‘ ’ “ ”`) where the surrounding text uses straight ones. Weaker evidence now (Claude and Gemini rarely produce them; Chicago style and word processors do), but normalize them to the file's convention.
@@ -119,6 +132,7 @@ The most common mistake is flagging language that carries meaning. Read the sent
 - **Contrast**: the default fix is to state the positive claim. Keep a contrast only when its negative half corrects a belief the reader actually holds ("The flag is on by default, so you have to turn it off").
 - **Hedges**: keep the hedge when it is the content (medical, legal, scientific uncertainty, "usually" that's true). Cutting those changes the claim.
 - **"Actually"** marking a real correction stays. **"While"** meaning "at the same time" stays. **"Matters"** followed by a concrete consequence stays ("matters because retries can charge the customer twice").
+- **Stock phrases with a literal job** stay: "in practice" set against a stated theory, "not necessarily" correcting a real inference, "it turns out" before a surprising result the writer found, "can help you" in a careful health claim.
 - **"Leverage"** as a bargaining chip or "high-leverage" meaning high-impact: legitimate. **"Empower," "Craft," "Harvest"** as names of mechanics, tools or APIs: legitimate.
 - **Real triads** that map to actual content (three roles, three pillars): keep.
 - **Quoted material, code, examples of tells** (like this file's lists): out of scope. Code comments and error strings are cleaned separately and only when asked.
@@ -168,6 +182,11 @@ grep -rlE "[a-z]" "$TARGET" | while IFS= read -r f; do
     { o = tolower($1); if (o == prev && o != "") { run++ } else { if (run >= 3) print f ": " run " sentences open with \"" prev "\""; run = 1 }; prev = o }
     END { if (run >= 3) print f ": " run " sentences open with \"" prev "\"" }'
 done
+
+# 10. Stock phrases (noisiest scan: look for several in one piece)
+grep -rniE "\b(this|that) matters\b|\bwhy [^.?!]{1,40} matters\b|matters (most|enormously)|what (really|truly) matters|just as important|absolutely essential|the deeper (issue|question|problem)|rather than (relying|focusing)|not necessarily|not only about|is more than (a|an|just)\b|(^|[.!?] +)instead,? (it|this) (is|'s)|adds? another layer|perhaps the most|makes it easier|can help you|especially helpful" "$TARGET"
+grep -rniE "does(n'?t| not)( by itself)? establish|should (not )?be (treated as|confused with|distinguished from)|based on available information|when it comes to|at the end of the day|that being said|worth noting|important to note|goes without saying|in an era (of|where|when)|(in|imagine) a world where|comprehensive guide|turns out|the real (question|problem|issue|story)|uncomfortable truth|make no mistake|(it|things) gets? interesting|what (surprised|struck) me|(isn'?t|is not) the (problem|issue|point)\.|(^|[.!?] +)not because" "$TARGET"
+grep -rniE "bottom line|key takeaway|what'?s clear is|remains to be seen|only time will tell|continues? to evolve|not without its|at its core|the (currency|architecture|language) of|double-edged|str(ikes?|iking) a balance|sheds? light|pav(es?|ing) the way|at the forefront|speaks? volumes|paints? a [a-z]* ?picture|tells a story|speak for themselves|growing body of|deep dive|div(e|ing) in|let'?s unpack|thrilled to|say hello to|your new favorite|it just works|worth (a look|your time|exploring|checking out)|my word for it|to hear your thoughts|love your (perspective|thoughts|take)|free to reach out|absolutely right|be (upfront|fully transparent)|rather than bury" "$TARGET"
 ```
 
 Rhythm, stated morals, tidy endings and over-structure are for the structural read in step 4; judge them by eye, since a count won't settle them.
@@ -188,6 +207,7 @@ Preserve meaning, and never invent facts to make a sentence concrete. If the fix
 - **Copula avoidance** → "is."
 - **Stacked hedge** → one qualifier, or none if the claim is certain.
 - **Vocabulary word** → the plain word that means it ("use," "key," "strong," "smooth," "important"), or delete the sentence if it carried nothing.
+- **Stock phrase** → usually delete it and start at the next word ("When it comes to sleep, routine wins" → "Routine helps sleep"). If the phrase was the whole claim ("consistency matters most"), say what happens with and without the thing, or cut the sentence.
 - **Didactic disclaimer** ("it's worth noting") → delete the lead-in, keep the fact.
 - **Manufactured triad** → keep the two that matter, or add real content for the third.
 - **Chat leftover / placeholder / tracking parameter** → delete; strip `utm_source` from URLs.
@@ -217,7 +237,7 @@ Cleanup has its own register, and it reads as machine-written too. One project's
 
 ## Verify before declaring done
 
-- **Re-scan** with recipes 1-7. High-signal hits should be zero or individually justified.
+- **Re-scan** with recipes 1-7 and 10. High-signal hits should be zero or individually justified.
 - **Scan your own edits** with recipes 1, 2, 8 and 9. New staccato runs, punch closers or "Not X. Y." pairs in your rewrite mean the fix created a tell.
 - **Fact check against the original.** Diff before and after and confirm every number, name, date, negation ("not," "never," "no"), conditional ("if," "unless") and meaningful hedge survived. Counting numbers alone misses dropped negations.
 - **Semicolon count** before and after (`grep -c ";"`). A jump means dashes were laundered into semicolons.
